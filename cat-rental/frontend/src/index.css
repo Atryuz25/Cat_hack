@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0C0C0C] text-[#E0E0E0] h-full antialiased font-sans select-none overflow-x-hidden;
+    /* Grid background mimic industrial blueprint grid */
+    background-image: 
+      linear-gradient(rgba(255, 205, 0, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 205, 0, 0.015) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Custom Rugged Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0C0C0C;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2D2D2D;
+    border: 2px solid #0C0C0C;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FFCD00;
+  }
+}
+
+@layer components {
+  /* Heavy Industrial Panels */
+  .cat-panel {
+    @apply bg-[#141414] border-2 border-[#222222] rounded-none shadow-md transition-all duration-150;
+  }
+
+  .cat-panel:hover {
+    @apply border-[#333333];
+  }
+
+  /* High contrast table styles */
+  .cat-table-header {
+    @apply bg-[#1A1A1A] border-b-2 border-[#2D2D2D] text-[#888888] font-bold text-[9px] uppercase tracking-wider py-3 px-4;
+  }
+
+  .cat-table-row {
+    @apply border-b border-[#1E1E1E] hover:bg-[#181818] transition-colors duration-100;
+  }
+
+  /* Inputs and Controls */
+  .cat-input {
+    @apply bg-[#0A0A0A] border border-[#333333] rounded-none px-3 py-2 text-slate-100 placeholder-neutral-600 focus:outline-none focus:border-cat-yellow focus:ring-1 focus:ring-cat-yellow text-xs font-mono transition-all duration-150;
+  }
+
+  /* Buttons - Bold, Sharp-edged, solid yellow */
+  .btn-cat-primary {
+    @apply bg-cat-yellow text-[#0C0C0C] font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-none hover:bg-yellow-400 focus:outline-none active:scale-[0.98] transition-all duration-100 shadow-[0_2px_8px_rgba(255,205,0,0.1)];
+  }
+
+  .btn-cat-secondary {
+    @apply bg-[#1C1C1C] text-slate-200 border border-[#333333] font-bold uppercase tracking-wider px-4 py-2.5 rounded-none hover:bg-[#262626] hover:text-white focus:outline-none active:scale-[0.98] transition-all duration-100;
+  }
+
+  .btn-cat-danger {
+    @apply bg-red-950/40 text-red-200 border border-red-800/80 font-bold uppercase tracking-wider px-4 py-2.5 rounded-none hover:bg-red-900/60 hover:text-white focus:outline-none active:scale-[0.98] transition-all duration-100;
+  }
+
+  /* Solid Severity indicators */
+  .badge-cat-critical {
+    @apply bg-red-650 text-white border border-red-800 px-2 py-0.5 rounded-none text-[9px] font-extrabold uppercase tracking-widest bg-red-600;
+  }
+
+  .badge-cat-high {
+    @apply bg-orange-600 text-white border border-orange-800 px-2 py-0.5 rounded-none text-[9px] font-extrabold uppercase tracking-widest;
+  }
+
+  .badge-cat-medium {
+    @apply bg-amber-600 text-black border border-amber-800 px-2 py-0.5 rounded-none text-[9px] font-extrabold uppercase tracking-widest;
+  }
+
+  .badge-cat-low {
+    @apply bg-blue-600 text-white border border-blue-800 px-2 py-0.5 rounded-none text-[9px] font-extrabold uppercase tracking-widest;
+  }
+}
